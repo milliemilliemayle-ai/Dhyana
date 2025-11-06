@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhyana</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.8) contrast(1.15) saturate(1.2);
+    }
+
+    .painel {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 75%;
+      height: 70%;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      padding: 20px;
+      overflow-y: auto;
+      backdrop-filter: blur(6px);
+      display: none;
+    }
+
+    .painel::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .painel::-webkit-scrollbar-thumb {
+      background-color: rgba(255, 255, 255, 0.4);
+      border-radius: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .tela-inicial {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: opacity 1s ease;
+    }
+
+    .botao {
+      background-color: white;
+      color: black;
+      font-size: 2em;
+      padding: 20px 40px;
+      border-radius: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .botao:hover {
+      background-color: #e3e3e3;
+      transform: scale(1.05);
+    }
+
+    .tela-inicial.sumir {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <video autoplay muted loop playsinline>
+    <source src="https://files.catbox.moe/k3yk01.mp4" type="video/mp4">
+    Seu navegador não suporta vídeos.
+  </video>
+
+  <audio id="musica" loop>
+    <source src="https://files.catbox.moe/jjrsdb.mp3" type="audio/mp3">
+  </audio>
+
+  <div class="tela-inicial" id="telaInicial">
+    <button class="botao">CLICA AQUI</button>
+  </div>
+
+  <div class="painel" id="painel">
+    <h1>Dhyana</h1>
+    <p>
+      Querida Dhyana.  
+      Hoje é seu aniversário, e eu não poderia deixar de te escrever algumas coisas para celebrar uma pessoa tão especial pra mim.  
+      Sua amizade é um presente que eu valorizo mais que tudo, todos os dias. E hoje eu só quero te lembrar o quanto você é amada, especial e essencial na vida de quem teve a sorte de te conhecer.  
+      Sério, não sei o que seria da minha vida sem suas risadas, seus conselhos extremamente duvidosos e todos os nossos momentos felizes.  
+      Você merece tudo de bom nessa vida: saúde, dinheiro, sucesso, amor e nossa amizade (até porque nós somos as mais mais).  
+      Obrigada por ser essa amiga que eu tanto amo. Você é a melhor.
+    </p>
+    <p>
+     𝐅𝐞𝐥𝐢𝐳 𝐀𝐧𝐢𝐯𝐞𝐫𝐬𝐚𝐫𝐢𝐨, 𝐃𝐡𝐲𝐚𝐧𝐚! 💕
+    </p>
+  </div>
+
+  <script>
+    const tela = document.getElementById('telaInicial');
+    const painel = document.getElementById('painel');
+    const musica = document.getElementById('musica');
+    const botao = document.querySelector('.botao');
+
+    botao.addEventListener('click', () => {
+      tela.classList.add('sumir');
+      setTimeout(() => {
+        tela.style.display = 'none';
+        painel.style.display = 'block';
+        musica.play();
+      }, 1000);
+    });
+  </script>
+
+</body>
+</html>
